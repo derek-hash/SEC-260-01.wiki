@@ -1,22 +1,22 @@
-Objective
+# Objective
 
-To successfully set up and configure a web server on Rocky Linux using Apache/HTTPD and verify its functionality via command-line tools.
+* To successfully set up and configure a web server on Rocky Linux using Apache/HTTPD and verify its functionality via command-line tools.
 
 Steps Completed
 
 1. Initial Setup
 
-Logged into vCenter and selected a VM.
+* Logged into vCenter and selected a VM.
 
-Edited VM settings to ensure the network adapter was set to WAN.
+* Edited VM settings to ensure the network adapter was set to WAN.
 
-Powered on the VM and logged in using the provided default credentials.
+* Powered on the VM and logged in using the provided default credentials.
 
-Changed the root password using the passwd command.
+* Changed the root password using the passwd command.
 
-Updated the system hostname to my first name with:
+* Updated the system hostname to my first name with:
 
-hostnamectl set-hostname FirstName
+     * ### hostnamectl set-hostname FirstName
 
 Verified changes by exiting the session and logging in again.
 
