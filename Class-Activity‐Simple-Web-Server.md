@@ -70,13 +70,13 @@ Root Cause: I mistakenly used the sys VMs instead of the required sec VMs for th
 
 Resolution: Once I realized my mistake, I switched to the correct sec VMs and repeated the setup steps. Everything worked as intended.
 
-Lesson Learned:
+What I've Learned:
 
-Always double-check the correct VM environment before starting an assignment.
+     * ### Always double-check the correct VM environment before starting an assignment.
 
-Proper configuration depends on using the appropriate system with the correct network settings.
+     * ### Proper configuration depends on using the appropriate system with the correct network settings.
 
-Effective troubleshooting starts with verifying the basics (e.g., VM type, network connectivity).
+     * ### Effective troubleshooting starts with verifying the basics (e.g., VM type, network connectivity).
 
 ***
 Despite the initial setback, I successfully configured a Rocky Linux web server and gained valuable troubleshooting experience.
