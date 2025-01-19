@@ -18,48 +18,48 @@ Steps Completed
 
      * ### hostnamectl set-hostname FirstName
 
-Verified changes by exiting the session and logging in again.
+* Verified changes by exiting the session and logging in again.
 
 2. Installing Apache/HTTPD
 
-Ran ip addr to confirm an IPv4 address was assigned.
+     * ### Ran ip addr to confirm an IPv4 address was assigned.
 
-Checked internet connectivity with:
+* Checked internet connectivity with:
 
-ping -c1 google.com
+     * ### ping -c1 google.com
 
 Installed Apache/HTTPD:
 
-dnf install -y httpd
+     * ### dnf install -y httpd
 
 Enabled, started, and checked the status of Apache in a single line:
 
-systemctl enable httpd && systemctl start httpd && systemctl status httpd | grep -i "active"
+     * ### systemctl enable httpd && systemctl start httpd && systemctl status httpd | grep -i "active"
 
 Allowed HTTP traffic through the firewall:
 
-firewall-cmd --permanent --add-port=80/tcp
-firewall-cmd --reload
-firewall-cmd --query-port=80/tcp
+     * ### firewall-cmd --permanent --add-port=80/tcp
+     * ### firewall-cmd --reload
+     * ### firewall-cmd --query-port=80/tcp
 
 3. Testing the Web Server
 
 Verified that Apache was running by using:
 
-curl -s http://Your_IP_Here | grep -i "powered by rocky linux"
+     * ### curl -s http://Your_IP_Here | grep -i "powered by rocky linux"
 
 The output confirmed the presence of the default test page.
 
 Installed additional packages to use the Lynx web browser:
 
-dnf install -y dnf-plugins-core epel-release
-dnf config-manager --set-enabled powertools
-dnf update -y
-dnf install -y lynx
+     * ### dnf install -y dnf-plugins-core epel-release
+     * ### dnf config-manager --set-enabled powertools
+     * ### dnf update -y
+     * ### dnf install -y lynx
 
 Launched Lynx to view the default test page:
 
-lynx http://Your_IP_Here
+     * ### lynx http://Your_IP_Here
 
 ***
 Issues Encountered
