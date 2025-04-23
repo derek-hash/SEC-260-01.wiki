@@ -1,105 +1,100 @@
-# Ghost CMS Deployment on Ubuntu with Docker
-This guide provides step-by-step instructions for configuring network settings, installing Docker CE on Ubuntu, and deploying Ghost CMS using Docker. All commands are ready to copy and paste.
+# Docker & Ghost CMS Deployment on Ubuntu
 
-1. Configure Static Network with Netplan
-Open the Netplan configuration file:
+This documentation outlines the steps to configure networking using Netplan, install Docker CE on Ubuntu, and deploy Ghost CMS using SQLite.
 
-<br>
-sudo nano /etc/netplan
-Replace or update the contents with:
-This is the network config written by 'subiquity'
-network:
-  version: 2
-  ethernets:
-    ens160:
-      dhcp4: false
-      addresses:
-        - 172.16.1.5/24
-      routes:
-        - to: default
-          via: 172.16.1.2
-      nameservers:
-        addresses: [172.16.1.12, 172.16.1.13]
+---
+
+## Network Configuration (Netplan)
+
+Edit the Netplan configuration file:
+
+    sudo nano /etc/netplan/01-netcfg.yaml
+
+Example configuration:
+
+    # This is the network config written by 'subiquity'
+    network:
+      version: 2
+      ethernets:
+        ens160:
+          dhcp4: false
+          addresses:
+            - 172.16.1.5/24
+          routes:
+            - to: default
+              via: 172.16.1.2
+          nameservers:
+            addresses: [172.16.1.12, 172.16.1.13]
+
 Apply the changes:
 
+    sudo netplan apply
 
-sudo netplan apply
-2. Install Docker CE
-Update package index:
+---
 
+## Docker Installation
 
-sudo apt update
-Install prerequisites:
+### Step 1: Update and Install Prerequisites
 
+    sudo apt update
+    sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
 
-sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
-Add Docker's official GPG key:
+### Step 2: Add Docker GPG Key and Repository
 
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+    sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
 
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-Add Docker repository:
+### Step 3: Install Docker Engine
 
+    sudo apt update
+    sudo apt install -y docker-ce docker-ce-cli containerd.io
 
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-Update package index again:
+### Step 4: Start and Enable Docker Service
 
+    sudo systemctl start docker
+    sudo systemctl enable docker
 
-sudo apt update
-Install Docker CE:
+### Step 5: Verify Installation
 
+    sudo docker run hello-world
 
-sudo apt install -y docker-ce docker-ce-cli containerd.io
-Start and enable Docker service:
+---
 
+## Docker User Permissions
 
-sudo systemctl start docker
-sudo systemctl enable docker
-Verify Docker installation:
+To run Docker without using `sudo`:
 
+    sudo usermod -aG docker $USER
+    newgrp docker
+    docker run hello-world
 
-sudo docker run hello-world
-3. Configure Docker for Non-root User
-Add your user to the Docker group:
+---
 
+## Deploying Ghost CMS with SQLite
 
-sudo usermod -aG docker $USER
-Apply new group membership (log out and back in, or run):
+Run Ghost in a Docker container using SQLite:
 
+    docker run -d \
+      --name ghost_cms \
+      -e database__client=sqlite3 \
+      -e database__connection__filename=/var/lib/ghost/content/data/ghost.db \
+      -p 2368:2368 \
+      -v ghost_content:/var/lib/ghost/content \
+      ghost:latest
 
-newgrp docker
-Verify Docker works without sudo:
+Check container status:
 
+    docker ps -a
+    docker ps
 
-docker run hello-world
-4. Deploy Ghost CMS with SQLite
-Run Ghost CMS in a Docker container with SQLite:
+---
 
+## Helpful Docker Commands
 
-docker run -d --name ghost_cms \
-  -e database__client=sqlite3 \
-  -e database__connection__filename=/var/lib/ghost/content/data/ghost.db \
-  -p 2368:2368 \
-  -v ghost_content:/var/lib/ghost/content \
-  ghost:latest
-Check running containers:
+Remove the container:
 
+    docker rm ghost_cms
 
-docker ps -a
-docker ps
-5. Helpful Docker Commands
-Remove an existing container:
+Check container logs:
 
-
-docker rm ghost_cms
-Check logs:
-
-
-docker logs ghost_cms
-Verify Docker version:
-
-
-docker --version
-Set container to restart automatically:
-
-
-docker update --restart=always ghost_cms
+    docker logs ghost_cms
