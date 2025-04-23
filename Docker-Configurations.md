@@ -1,3 +1,5 @@
+
+[docker.md](https://github.com/user-attachments/files/19878824/docker.md)
 # Docker & Ghost CMS Deployment on Ubuntu
 
 This documentation outlines the steps to configure networking using Netplan, install Docker CE on Ubuntu, and deploy Ghost CMS using SQLite.
