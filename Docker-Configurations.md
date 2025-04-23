@@ -4,7 +4,7 @@ This guide provides step-by-step instructions for configuring network settings, 
 1. Configure Static Network with Netplan
 Open the Netplan configuration file:
 
-
+<br>
 sudo nano /etc/netplan
 Replace or update the contents with:
 This is the network config written by 'subiquity'
