@@ -1,12 +1,12 @@
 
 [docker.md](https://github.com/user-attachments/files/19878824/docker.md)
-# Docker & Ghost CMS Deployment on Ubuntu
+# 🐳 Docker & Ghost CMS Deployment on Ubuntu
 
 This documentation outlines the steps to configure networking using Netplan, install Docker CE on Ubuntu, and deploy Ghost CMS using SQLite.
 
 ---
 
-## Network Configuration (Netplan)
+## 📡 Network Configuration (Netplan)
 
 Edit the Netplan configuration file:
 
@@ -34,7 +34,7 @@ Apply the changes:
 
 ---
 
-## Docker Installation
+## 🐧 Docker Installation
 
 ### Step 1: Update and Install Prerequisites
 
@@ -62,7 +62,7 @@ Apply the changes:
 
 ---
 
-## Docker User Permissions
+## 👤 Docker User Permissions
 
 To run Docker without using `sudo`:
 
@@ -72,7 +72,7 @@ To run Docker without using `sudo`:
 
 ---
 
-## Deploying Ghost CMS with SQLite
+## 👻 Deploying Ghost CMS with SQLite
 
 Run Ghost in a Docker container using SQLite:
 
@@ -91,7 +91,7 @@ Check container status:
 
 ---
 
-## Helpful Docker Commands
+## 🛠 Helpful Docker Commands
 
 Remove the container:
 
