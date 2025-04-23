@@ -1,12 +1,14 @@
-🐳 Docker & Ghost CMS Deployment on Ubuntu
+# 🐳 Docker & Ghost CMS Deployment on Ubuntu
+
 This documentation outlines the steps to configure networking using Netplan, install Docker CE on Ubuntu, and deploy Ghost CMS using SQLite.
 
-📡 Network Configuration (Netplan)
+---
+
+## 📡 Network Configuration (Netplan)
+
 Edit the Netplan configuration file:
 
-bash
-Copy
-Edit
+```bash
 sudo nano /etc/netplan/01-netcfg.yaml
 Example configuration:
 
