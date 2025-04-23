@@ -1,4 +1,4 @@
-Ghost CMS Deployment on Ubuntu with Docker
+# Ghost CMS Deployment on Ubuntu with Docker
 This guide provides step-by-step instructions for configuring network settings, installing Docker CE on Ubuntu, and deploying Ghost CMS using Docker. All commands are ready to copy and paste.
 
 1. Configure Static Network with Netplan
@@ -7,7 +7,7 @@ Open the Netplan configuration file:
 
 sudo nano /etc/netplan
 Replace or update the contents with:
-# This is the network config written by 'subiquity'
+This is the network config written by 'subiquity'
 network:
   version: 2
   ethernets:
