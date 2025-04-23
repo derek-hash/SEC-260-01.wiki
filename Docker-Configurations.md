@@ -1,20 +1,14 @@
-# 🐳 Docker & Ghost CMS Deployment on Ubuntu
+Ghost CMS Deployment on Ubuntu with Docker
+This guide provides step-by-step instructions for configuring network settings, installing Docker CE on Ubuntu, and deploying Ghost CMS using Docker. All commands are ready to copy and paste.
 
-This documentation outlines the steps to configure networking using Netplan, install Docker CE on Ubuntu, and deploy Ghost CMS using SQLite.
+1. Configure Static Network with Netplan
+Open the Netplan configuration file:
 
----
+bash
+sudo nano /etc/netplan
+Replace or update the contents with:
 
-## 📡 Network Configuration (Netplan)
-
-Edit the Netplan configuration file:
-
-```bash
-sudo nano /etc/netplan/01-netcfg.yaml
-Example configuration:
-
-yaml
-Copy
-Edit
+text
 # This is the network config written by 'subiquity'
 network:
   version: 2
@@ -31,78 +25,83 @@ network:
 Apply the changes:
 
 bash
-Copy
-Edit
 sudo netplan apply
-🐧 Docker Installation (Ubuntu)
-Step 1: Update and Install Prerequisites
+2. Install Docker CE
+Update package index:
+
 bash
-Copy
-Edit
 sudo apt update
+Install prerequisites:
+
+bash
 sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
-Step 2: Add Docker’s Official GPG Key and Repository
+Add Docker's official GPG key:
+
 bash
-Copy
-Edit
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+Add Docker repository:
+
+bash
 sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-Step 3: Install Docker Engine
+Update package index again:
+
 bash
-Copy
-Edit
 sudo apt update
-sudo apt install -y docker-ce docker-ce-cli containerd.io
-Step 4: Start and Enable Docker Service
+Install Docker CE:
+
 bash
-Copy
-Edit
+sudo apt install -y docker-ce docker-ce-cli containerd.io
+Start and enable Docker service:
+
+bash
 sudo systemctl start docker
 sudo systemctl enable docker
-Step 5: Verify Installation
+Verify Docker installation:
+
 bash
-Copy
-Edit
 sudo docker run hello-world
-👤 Docker User Permissions
-To run Docker as a non-root user:
+3. Configure Docker for Non-root User
+Add your user to the Docker group:
 
 bash
-Copy
-Edit
 sudo usermod -aG docker $USER
-newgrp docker
-docker run hello-world
-👻 Deploying Ghost CMS with SQLite
-Run Ghost in a container using SQLite:
+Apply new group membership (log out and back in, or run):
 
 bash
-Copy
-Edit
-docker run -d \
-  --name ghost_cms \
+newgrp docker
+Verify Docker works without sudo:
+
+bash
+docker run hello-world
+4. Deploy Ghost CMS with SQLite
+Run Ghost CMS in a Docker container with SQLite:
+
+bash
+docker run -d --name ghost_cms \
   -e database__client=sqlite3 \
   -e database__connection__filename=/var/lib/ghost/content/data/ghost.db \
   -p 2368:2368 \
   -v ghost_content:/var/lib/ghost/content \
   ghost:latest
-Check container status:
+Check running containers:
 
 bash
-Copy
-Edit
 docker ps -a
 docker ps
-🛠 Helpful Docker Commands
-Remove a container:
+5. Helpful Docker Commands
+Remove an existing container:
 
 bash
-Copy
-Edit
 docker rm ghost_cms
-View logs for a container:
+Check logs:
 
 bash
-Copy
-Edit
 docker logs ghost_cms
+Verify Docker version:
+
+bash
+docker --version
+Set container to restart automatically:
+
+bash
+docker update --restart=always ghost_cms
