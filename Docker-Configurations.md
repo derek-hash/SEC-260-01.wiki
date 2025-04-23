@@ -100,3 +100,11 @@ Remove the container:
 Check container logs:
 
     docker logs ghost_cms
+
+Check docker version:
+
+    docker --version
+
+Make Sure Docker starts automatically:
+
+    docker update --restart=always ghost_cms
