@@ -7,8 +7,6 @@ Open the Netplan configuration file:
 
 sudo nano /etc/netplan
 Replace or update the contents with:
-
-text
 # This is the network config written by 'subiquity'
 network:
   version: 2
